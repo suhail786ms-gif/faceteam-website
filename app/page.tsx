@@ -12,32 +12,71 @@ const services = [
     name: "تبييض الأسنان",
     price: "600 ريال",
     img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800",
-    description: "رعاية طبية متكاملة تضمن لكم أفضل النتائج بأقصى درجات الراحة.",
-  },
-  {
-    name: "تنظيف الأسنان",
-    price: "150 ريال",
-    img: "https://images.unsplash.com/photo-1593059080506-517a33f71ed2?auto=format&fit=crop&q=80&w=800",
-    description: "رعاية طبية متكاملة تضمن لكم أفضل النتائج بأقصى درجات الراحة.",
+    description: "تبييض متقدم بتقنية الليزر لإبتسامة ناصعة البياض في جلسة واحدة.",
   },
   {
     name: "زراعة الأسنان",
     price: "تقنيات حديثة",
     img: "https://images.unsplash.com/photo-1460672985063-6764ac8b9c74?auto=format&fit=crop&q=80&w=800",
-    description: "رعاية طبية متكاملة تضمن لكم أفضل النتائج بأقصى درجات الراحة.",
+    description: "زراعة بتقنية البصمة ثلاثية الأبعاد للحصول على نتيجة طبيعية 100%.",
+  },
+  {
+    name: "تقويم الأسنان",
+    price: "تقنيات حديثة",
+    img: "https://images.unsplash.com/photo-1593059080506-517a33f71ed2?auto=format&fit=crop&q=80&w=800",
+    description: "تقويم شفاف أو سيليكوني غير مرئي للحصول على ابتسامة متناسقة.",
+  },
+];
+
+const doctors = [
+  {
+    name: "د. أحمد الراشد",
+    specialty: "طب الأسنان التجميلي",
+    img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400",
+    experience: "+15 سنة خبرة",
+  },
+  {
+    name: "د. سارة المنصور",
+    specialty: "تقويم الأسنان",
+    img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400",
+    experience: "+12 سنة خبرة",
+  },
+  {
+    name: "د. محمد العلي",
+    specialty: "زراعة الأسنان",
+    img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400",
+    experience: "+10 سنة خبرة",
+  },
+];
+
+const testimonials = [
+  {
+    name: "فاطمة العلي",
+    text: "تجربة ممتازة في عيادة فيس تيم. الدكتور أحمد شرح لي كل خطوة بوضوح والنتيجة فاقت توقعاتي.",
+    rating: 5,
+  },
+  {
+    name: "خالد الشمري",
+    text: "أفضل عيادة أسنان في الدمام. الخدمة احترافية والنتائج مبهرة. أنصح الجميع بزيارتهم.",
+    rating: 5,
+  },
+  {
+    name: "نورة الحربي",
+    text: "كنت خائفة من زراعة الأسنان لكن الفريق الطبي جعلني أشعر بالراحة. النتيجة ممتازة جداً.",
+    rating: 5,
   },
 ];
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } },
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" as const } },
 };
 
 const staggerContainer = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.3 },
+    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
   },
 };
 
@@ -49,294 +88,119 @@ export default function Home() {
   });
 
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 100]);
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
-    <main className="min-h-screen bg-white text-[#333] font-sans selection:bg-[#c5a059] selection:text-white overflow-x-hidden">
+    <main className="min-h-screen bg-white text-[#333] font-sans selection:bg-[#1e3a5f] selection:text-white overflow-x-hidden">
+
       {/* Top Contact Bar */}
-      <motion.div
-        className="bg-[#f8f9fa]/80 backdrop-blur-sm py-2 px-10 text-[12px] flex justify-between items-center border-b border-gray-100 text-gray-500 tracking-wide"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        dir="rtl"
-      >
+      <div className="bg-[#0f2540] py-2.5 px-10 text-[11px] flex justify-between items-center text-gray-400 tracking-wide" dir="rtl">
         <div className="flex gap-8">
           <span className="flex items-center gap-2">📍 الدمام - حي العزيزية - طريق الخليج</span>
           <span className="flex items-center gap-2" dir="ltr">📞 +966 13 899 1650</span>
         </div>
-        <div className="font-bold hover:text-[#c5a059] cursor-pointer transition-colors">ENGLISH</div>
-      </motion.div>
+        <div className="flex gap-6">
+          <span className="hover:text-white cursor-pointer transition-colors">العربية</span>
+          <span className="text-[#2a7a5a] font-semibold cursor-pointer">ENGLISH</span>
+        </div>
+      </div>
 
       {/* Navigation */}
-      <motion.nav
-        className="py-6 px-10 flex justify-between items-center bg-white/90 backdrop-blur-md sticky top-0 z-50"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        dir="rtl"
-      >
-        <div className="text-2xl font-light tracking-[0.2em] text-[#1e3a5f]">
-          FACE <span className="font-bold text-[#c5a059]">TEAM</span>
+      <nav className="py-5 px-10 flex justify-between items-center bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100" dir="rtl">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 bg-[#1e3a5f] rounded-lg flex items-center justify-center">
+            <span className="text-white text-sm font-bold">FT</span>
+          </div>
+          <div className="text-xl font-bold tracking-tight text-[#1e3a5f]">
+            FACE<span className="text-[#2a7a5a]">TEAM</span>
+          </div>
         </div>
-        <div className="hidden lg:flex gap-10 text-[13px] font-semibold uppercase tracking-widest text-[#1e3a5f]">
-          {["الرئيسية", "عن العيادة", "خدماتنا", "الأطباء"].map((item, i) => (
-            <motion.span
-              key={item}
-              className="hover:text-[#c5a059] transition-colors cursor-pointer relative group"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + i * 0.1 }}
-            >
+        <div className="hidden lg:flex gap-8 text-[13px] font-medium text-gray-600">
+          {["الرئيسية", "عن العيادة", "خدماتنا", "أطباؤنا", "آراء المرضى", "تواصل معنا"].map((item) => (
+            <span key={item} className="hover:text-[#1e3a5f] transition-colors cursor-pointer relative group">
               {item}
-              <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-[#c5a059] group-hover:w-full transition-all duration-300" />
-            </motion.span>
+              <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-[#2a7a5a] group-hover:w-full transition-all duration-300" />
+            </span>
           ))}
         </div>
-        <a
-          href="tel:966138991650"
-          className="relative group border-2 border-[#1e3a5f] text-[#1e3a5f] px-7 py-2 text-xs font-bold hover:bg-[#1e3a5f] hover:text-white transition-all duration-300"
-        >
-          <span className="relative z-10">حجز موعد</span>
+        <a href="tel:966138991650" className="bg-[#2a7a5a] text-white px-6 py-2.5 text-xs font-bold rounded-lg hover:bg-[#1e3a5f] transition-all duration-300 shadow-sm">
+          احجز موعد
         </a>
-      </motion.nav>
+      </nav>
 
-      {/* Hero Section with 3D Scene */}
+      {/* Hero Section */}
       <motion.section
         ref={heroRef}
-        className="relative h-screen flex items-center justify-center overflow-hidden"
-        style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
+        className="relative h-[85vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-white via-[#f0f5fa] to-white"
+        style={{ opacity: heroOpacity, y: heroY }}
       >
-        {/* 3D Background */}
         <Scene3D />
 
-        {/* Gradient overlays */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/80 via-white/20 to-white/80 pointer-events-none" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-white/40 via-transparent to-white/40 pointer-events-none" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/60 via-transparent to-white/80 pointer-events-none" />
 
-        {/* Hero Content */}
         <motion.div
-          className="text-center z-10 px-6"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="text-center z-10 px-6 max-w-4xl"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <motion.h1
-            className="text-6xl md:text-8xl font-extralight text-[#1e3a5f] mb-8 leading-tight"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.7 }}
-          >
-            ابتسامة <span className="font-bold text-[#c5a059]">تليق بك</span>
-          </motion.h1>
-          <motion.p
-            className="max-w-2xl mx-auto text-gray-500 text-lg md:text-xl font-light leading-relaxed mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-          >
-            نجمع بين الخبرة الطبية والتقنيات الحديثة لنمنحكم ابتسامة مشرقة في قلب الدمام.
-          </motion.p>
-          <motion.div
-            className="flex flex-col md:flex-row gap-5 justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-          >
-            <motion.button
-              className="relative bg-[#1e3a5f] text-white px-12 py-4 text-sm font-bold tracking-widest hover:bg-[#c5a059] transition-all shadow-xl"
-              whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(30, 58, 95, 0.3)" }}
-              whileTap={{ scale: 0.98 }}
-            >
-              استكشف الخدمات
-            </motion.button>
+          <div className="inline-flex items-center gap-2 bg-[#2a7a5a]/10 text-[#2a7a5a] px-4 py-1.5 rounded-full text-xs font-semibold mb-6">
+            <span className="w-1.5 h-1.5 bg-[#2a7a5a] rounded-full animate-pulse" />
+            عيادة أسنان متخصصة في الدمام
+          </div>
+
+          <h1 className="text-5xl md:text-7xl font-bold text-[#0f2540] mb-6 leading-tight">
+            ابتسامة <span className="text-[#2a7a5a]">صحيحة</span>
+            <br />
+            تبدأ من هنا
+          </h1>
+
+          <p className="max-w-xl mx-auto text-gray-500 text-lg font-light leading-relaxed mb-10">
+            نقدم رعاية أسنان شاملة بأحدث التقنيات الطبية لضمان صحة وجمال ابتسامتك.
+          </p>
+
+          <div className="flex flex-col md:flex-row gap-4 justify-center">
             <motion.a
-              href="https://maps.app.goo.gl/XZNxoz1K7VoJVtCU7"
-              target="_blank"
-              className="bg-white border border-gray-200 text-gray-500 px-12 py-4 text-sm font-bold tracking-widest hover:border-[#1e3a5f] hover:text-[#1e3a5f] transition-all"
-              whileHover={{ scale: 1.05 }}
+              href="tel:966138991650"
+              className="bg-[#0f2540] text-white px-10 py-4 text-sm font-bold tracking-wide hover:bg-[#1e3a5f] transition-all shadow-lg rounded-lg"
+              whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              موقعنا في الدمام
+              احجز استشارة مجانية
             </motion.a>
-          </motion.div>
+            <motion.a
+              href="#services"
+              className="bg-white border border-gray-200 text-gray-600 px-10 py-4 text-sm font-bold tracking-wide hover:border-[#1e3a5f] hover:text-[#1e3a5f] transition-all rounded-lg"
+              whileHover={{ scale: 1.02 }}
+            >
+              استكشف خدماتنا
+            </motion.a>
+          </div>
+
+          {/* Trust badges */}
+          <div className="flex justify-center gap-10 mt-14 text-center">
+            {[
+              { num: "+15", label: "سنة خبرة" },
+              { num: "+5000", label: "مريض سعيد" },
+              { num: "98%", label: "نسبة الرضا" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <div className="text-2xl font-bold text-[#1e3a5f]">{stat.num}</div>
+                <div className="text-[10px] text-gray-400 tracking-wider mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
         </motion.div>
 
         {/* Scroll indicator */}
         <motion.div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
+          transition={{ delay: 1.2 }}
         >
-          <motion.div
-            className="w-6 h-10 border-2 border-[#1e3a5f]/30 rounded-full flex justify-center pt-2"
-            animate={{ opacity: [0.3, 1, 0.3] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-          >
+          <div className="w-5 h-8 border-2 border-gray-300 rounded-full flex justify-center pt-1.5">
             <motion.div
-              className="w-1.5 h-1.5 bg-[#c5a059] rounded-full"
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-            />
-          </motion.div>
-        </motion.div>
-      </motion.section>
-
-      {/* About Section */}
-      <section className="py-32 px-10 max-w-7xl mx-auto" dir="rtl">
-        <motion.div
-          className="grid md:grid-cols-2 gap-16 items-center"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-        >
-          <motion.div variants={fadeInUp}>
-            <h2 className="text-4xl font-light text-[#1e3a5f] mb-4">
-              عن <span className="font-bold text-[#c5a059]">العيادة</span>
-            </h2>
-            <div className="h-1 w-20 bg-[#c5a059] mb-8" />
-            <p className="text-gray-500 leading-relaxed mb-6">
-              نحن فريق متخصص في طب الأسنان التجميلي والtherapeutic، نستخدم أحدث التقنيات والأجهزة لتحقيق أفضل النتائج لمرضانا.
-            </p>
-            <p className="text-gray-500 leading-relaxed mb-8">
-              في عيادة فيس تيم، نؤمن بأن كل ابتسامة فريدة تستحق رعاية متكاملة تجمع بين الجمال والصحة.
-            </p>
-            <div className="flex gap-8">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#c5a059]">+15</div>
-                <div className="text-xs text-gray-400 tracking-wider">سنة خبرة</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#c5a059]">+5000</div>
-                <div className="text-xs text-gray-400 tracking-wider">مريض سعيد</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#c5a059]">+20</div>
-                <div className="text-xs text-gray-400 tracking-wider">طبيب متخصص</div>
-              </div>
-            </div>
-          </motion.div>
-          <motion.div
-            variants={fadeInUp}
-            className="relative"
-          >
-            <div className="aspect-square bg-gradient-to-br from-[#1e3a5f]/10 to-[#c5a059]/10 rounded-2xl overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800"
-                alt="Modern Dental Clinic"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            {/* Decorative element */}
-            <div className="absolute -bottom-4 -right-4 w-32 h-32 border-2 border-[#c5a059]/30 rounded-2xl" />
-            <div className="absolute -top-4 -left-4 w-24 h-24 bg-[#1e3a5f]/5 rounded-2xl" />
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Services Section with 3D Cards */}
-      <section className="py-32 px-10 max-w-7xl mx-auto" dir="rtl">
-        <motion.div
-          className="text-right mb-20"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-        >
-          <h2 className="text-4xl font-light text-[#1e3a5f] mb-4">
-            خدماتنا <span className="font-bold text-[#c5a059]">المتخصصة</span>
-          </h2>
-          <div className="h-1 w-20 bg-[#c5a059]" />
-        </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {services.map((service, i) => (
-            <ServiceCard3D key={i} {...service} index={i} />
-          ))}
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-32 px-10 bg-[#1e3a5f] relative overflow-hidden" dir="rtl">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-40 h-40 border border-[#c5a059] rounded-full" />
-          <div className="absolute bottom-10 right-10 w-60 h-60 border border-[#c5a059] rounded-full" />
-        </div>
-        <motion.div
-          className="max-w-4xl mx-auto text-center relative z-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-        >
-          <motion.h2
-            className="text-4xl md:text-5xl font-light text-white mb-6"
-            variants={fadeInUp}
-          >
-            هل تبحث عن <span className="font-bold text-[#c5a059]">ابتسامة مثالية</span>؟
-          </motion.h2>
-          <motion.p
-            className="text-gray-300 text-lg mb-10 max-w-2xl mx-auto"
-            variants={fadeInUp}
-          >
-            تواصل معنا الآن واحصل على استشارة مجانية مع أفضل أطباء الأسنان في الدمام
-          </motion.p>
-          <motion.div variants={fadeInUp}>
-            <motion.a
-              href="tel:966138991650"
-              className="inline-block bg-[#c5a059] text-white px-14 py-5 text-sm font-bold tracking-widest hover:bg-white hover:text-[#1e3a5f] transition-all duration-300"
-              whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(197, 160, 89, 0.4)" }}
-              whileTap={{ scale: 0.98 }}
-            >
-              احجز موعدك الآن
-            </motion.a>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-[#0f2540] text-white py-20 px-10" dir="rtl">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 border-b border-white/10 pb-16">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-          >
-            <div className="text-xl font-light tracking-[0.2em] mb-6">
-              FACE <span className="font-bold text-[#c5a059]">TEAM</span>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              طريق الخليج، حي العزيزية، الدمام 32424. وجهتكم الأولى لجمال وصحة أسنانكم.
-            </p>
-          </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-          >
-            <h4 className="font-bold text-[#c5a059] mb-6 uppercase tracking-widest text-xs">ساعات العمل</h4>
-            <p className="text-gray-400 text-sm mb-2">السبت - الخميس: 1:00 م - 9:00 م</p>
-            <p className="text-gray-400 text-sm">الجمعة: مغلق</p>
-          </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-          >
-            <h4 className="font-bold text-[#c5a059] mb-6 uppercase tracking-widest text-xs">تواصل مباشر</h4>
-            <p className="text-gray-400 text-sm mb-2" dir="ltr">+966 13 899 1650</p>
-            <p className="text-gray-400 text-sm">info@faceteam.com</p>
-          </motion.div>
-        </div>
-        <div className="text-center mt-10 text-gray-500 text-[10px] tracking-widest uppercase">
-          © 2026 Faceteam Dental Clinic. All Rights Reserved.
-        </div>
-      </footer>
-    </main>
-  );
-}
+              className="w-1 h-1.5 bg-gray-400 rounded-full"
+              animate={{ y: [0, 8, 0] }}
+              transition={{ repeat
